@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz| ICT Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .lesson-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        @media (min-width: 1024px) {
+            .sidebar { position: sticky; top: 100px; height: fit-content; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-indigo-600 p-2 rounded-lg">
+                <i class="fas fa-graduation-cap text-white text-xl"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight">EduQuiz</span>
+        </div>
+        <div class="text-right">
+            <p class="text-xs text-slate-500 font-semibold uppercase">Overall Progress</p>
+            <p class="text-sm font-bold text-indigo-600" id="progress-text">0% Complete</p>
+        </div>
+    </nav>
+
+    <header class="bg-indigo-700 text-white py-16 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Master ICT Fundamentals</h1>
+            <p class="text-indigo-100 text-lg md:text-xl italic">“ICT helps us learn, connect, and grow.” </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 lg:flex lg:gap-8">
+        <div class="lg:w-3/4">
+            <div class="mb-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="font-bold text-slate-800">Your Learning Journey</h2>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" id="milestone-label">Just Starting</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div id="progress-bar" class="bg-indigo-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <section class="lesson-card bg-white rounded-2xl border border-slate-200 overflow-hidden mb-8" id="lesson-1">
+                <div class="md:flex">
+                    <div class="md:w-1/3 h-48 md:h-auto bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600" alt="ICT" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:p-8 md:w-2/3">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Module 1</span>
+                            <div class="text-emerald-500 hidden" id="check-1"><i class="fas fa-circle-check text-xl"></i></div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Introduction to ICT</h3>
+                        <p class="text-slate-600 mb-6">This ICT quiz is made to help students learn the basic ideas about computers and technology in a simple and easy way. It includes questions about common computer parts like the keyboard, mouse, monitor, and CPU, as well as examples of hardware and software. The quiz also helps students understand how ICT is used in daily life, especially for communication and schoolwork. Since each question already has the correct answer, students can check their responses right away and learn from their mistakes. Overall, this quiz is a friendly practice activity that helps students review important ICT topics and build confidence in using technology.</p>
+                        <button onclick="toggleLesson(1)" class="text-indigo-600 font-bold hover:text-indigo-800 transition flex items-center gap-2">
+                            Read Material <i id="arrow-1" class="fas fa-chevron-down transition-transform"></i>
+                        </button>
+                        <div id="details-1" class="hidden mt-6 pt-6 border-t border-slate-100">
+                            <p class="text-slate-700 mb-4">Information and Communication Technology (ICT) refers to all the technology used to handle telecommunications and broadcast media.</p>
+                            <button onclick="markComplete(1)" class="bg-slate-800 text-white px-6 py-2 rounded-lg font-bold">Mark as Read</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden" id="quiz-section">
+                <div class="absolute top-0 right-0 p-8 opacity-10"><i class="fas fa-brain text-9xl"></i></div>
+                <div class="relative z-10" id="quiz-container">
+                    <h2 class="text-3xl font-bold mb-2">Knowledge Check</h2>
+                    <p class="text-slate-400 mb-8" id="quiz-status-text">Test your understanding of Module 1.</p>
+                    <div id="quiz-start-view" class="text-center py-6">
+                        <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg">Start Quiz</button>
+                    </div>
+                    <div id="quiz-active-view" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <span id="question-count" class="text-indigo-400 font-bold text-sm">Question 1 of 10</span>
+                            <span id="current-score-badge" class="bg-slate-800 px-3 py-1 rounded-lg text-xs border border-slate-700">Score: 0</span>
+                        </div>
+                        <h3 id="question-text" class="text-2xl font-semibold mb-8 min-h-[80px]"></h3>
+                        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                    <div id="quiz-result-view" class="hidden text-center py-6">
+                        <h3 class="text-3xl font-bold mb-2">Well Done!</h3>
+                        <p id="final-stats" class="text-slate-400 text-lg mb-8"></p>
+                        <button onclick="location.reload()" class="text-indigo-400 font-bold hover:text-indigo-300">Restart Course</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="lg:w-1/4 mt-8 lg:mt-0">
+            <div class="sidebar bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+                <div class="text-indigo-600 mb-4"><i class="fas fa-tasks text-4xl"></i></div>
+                <h4 class="font-bold text-slate-800 mb-2">Module Task</h4>
+                <p class="text-sm text-slate-500 mb-6">Complete the assessment form to earn your certificate.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgA5AGNItAjKC_vv5O_29H8n69ByDRtTiH11K9aD5EhlbNYw/viewform" target="_blank" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-bold transition-all shadow-md transform hover:scale-105">Open Activity</a>
+                <p class="mt-4 text-xs text-emerald-600 font-semibold italic">Don't forget to submit your work!</p>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const appState = {
+            lessonsCompleted: new Set(),
+            quizFinished: false,
+            currentQuestionIndex: 0,
+            score: 0,
+            totalItems: 2
+        };
+
+        const quizData = [
+            { q: "What does ICT stand for?", o: ["Internet and Computer Technology", "Information and Communication Technology", "International Computer Technology", "Information Control Technology"], a: 1 },
+            { q: "Which of the following is an example of hardware?", o: ["Microsoft Word", "Keyboard", "Google Chrome", "Email"], a: 1 },
+            { q: "Which device is used to point and click?", o: ["Printer", "Monitor", "Mouse", "Speaker"], a: 2 },
+            { q: "What part of the computer shows pictures?", o: ["CPU", "Monitor", "Keyboard", "Mouse"], a: 1 },
+            { q: "Which of these is software?", o: ["Mouse", "Printer", "Microsoft Excel", "Monitor"], a: 2 },
+            { q: "What does a printer do?", o: ["Shows Image", "Create sounds", "Type letters", "Prints documents"], a: 3 },
+            { q: "True/False: Keyboards are for typing.", o: ["True", "False"], a: 0 },
+            { q: "Which is used to browse the internet?", o: ["Web Browser", "Monitor", "Keyboard", "Calculator"], a: 0 },
+            { q: "Main job of the CPU?", o: ["Print", "Save images", "Process information", "Show videos"], a: 2 },
+            { q: "True/False: ICT helps communication.", o: ["True", "False"], a: 0 }
+        ];
+
+        function toggleLesson(num) {
+            document.getElementById(`details-${num}`).classList.toggle('hidden');
+            document.getElementById(`arrow-${num}`).classList.toggle('rotate-180');
+        }
+
+        function markComplete(num) {
+            appState.lessonsCompleted.add(num);
+            document.getElementById(`check-${num}`).classList.remove('hidden');
+            updateProgress();
+        }
+
+        function startQuiz() {
+            document.getElementById('quiz-start-view').classList.add('hidden');
+            document.getElementById('quiz-active-view').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[appState.currentQuestionIndex];
+            document.getElementById('question-text').innerText = data.q;
+            document.getElementById('question-count').innerText = `Question ${appState.currentQuestionIndex + 1} of 10`;
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            data.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "py-4 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition text-left";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    if(index === data.a) appState.score++;
+                    appState.currentQuestionIndex++;
+                    if(appState.currentQuestionIndex < quizData.length) loadQuestion();
+                    else finishQuiz();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.remove('hidden');
+            document.getElementById('final-stats').innerText = `You scored ${appState.score} out of 10`;
+            appState.quizFinished = true;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const completed = appState.lessonsCompleted.size + (appState.quizFinished ? 1 : 0);
+            const percentage = Math.round((completed / appState.totalItems) * 100);
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${percentage}% Complete`;
+        }
+    </script>
+</body>
+</html>
